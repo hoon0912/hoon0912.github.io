@@ -73,7 +73,7 @@ main { padding-block: var(--s6) var(--s7); }
 /* 노트 작성 가이드 */
 .guide-open { position: fixed; right: var(--s4); bottom: calc(var(--s4) + env(safe-area-inset-bottom, 0px)); width: 48px; height: 48px; padding: 0; border: 1px solid var(--control); border-radius: 50%; background: var(--bg); color: var(--ink); font: 700 1.25rem/1 var(--sans); cursor: pointer; }
 .guide-open:hover { background: var(--code-mark); }
-.foot .wrap { padding-right: calc(var(--gutter) + 56px); } /* 떠 있는 버튼이 링크를 가리지 않게 한다 */
+body:has(.guide-open) .foot .wrap { padding-right: calc(var(--gutter) + 56px); } /* 떠 있는 버튼이 링크를 가리지 않게 한다 */
 .guide { inset: auto var(--s4) calc(76px + env(safe-area-inset-bottom, 0px)) auto; width: min(420px, calc(100vw - 2 * var(--s4))); max-height: calc(100vh - 100px); margin: 0; padding: 0 var(--s5) var(--s5); overflow-y: auto; border: 1px solid var(--control); background: var(--bg); color: var(--ink); font-size: 1rem; line-height: 1.6; }
 .guide-head { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; margin-right: calc(-1 * var(--s4)); padding-block: var(--s2); background: var(--bg); }
 .guide h2 { font-size: var(--text-h3); }

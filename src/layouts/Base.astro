@@ -47,6 +47,6 @@ const menu = [['노트', '/notes/'], ['글', '/posts/'], ['소개', '/about/']];
     <footer class="foot">
       <div class="wrap"><a href={url('/rss.xml')}>RSS</a><a href={site.github}>GitHub</a></div>
     </footer>
-    <WritingGuide />
+    {import.meta.env.DEV && <WritingGuide />}
   </body>
 </html>
