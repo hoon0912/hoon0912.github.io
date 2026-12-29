@@ -1,0 +1,16 @@
+- name: vector_index_study
+  about: 시맨틱 검색과 추천 시스템의 기본 구조를 로컬에서 실험한 노트북
+  kind: Jupyter Notebook
+  year: 2024
+- name: TIL
+  about: 인프라를 중심으로 그날 배운 내용을 한국어로 남긴 기록
+  kind: 노트
+  year: 2021
+- name: pipeline_study
+  about: Apache NiFi 프로젝트로 배우는 데이터 파이프라인
+  kind: 노트
+  year: 2021
+- name: algoroom
+  about: 알고리즘 스터디
+  kind: Java
+  year: 2020

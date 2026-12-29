@@ -1,0 +1,85 @@
+<svg viewBox="20 15 630 465" role="img" aria-label="주제별로 모인 점들 사이에서 가까운 이웃 다섯 개를 찾는 벡터 검색 그림">
+<ellipse cx="150" cy="120" rx="96" ry="71" fill="#3a5be6" opacity=".65"/>
+<ellipse cx="490" cy="110" rx="121" ry="90" fill="#3a5be6" opacity=".65"/>
+<ellipse cx="180" cy="390" rx="102" ry="76" fill="#3a5be6" opacity=".65"/>
+<ellipse cx="520" cy="385" rx="118" ry="87" fill="#3a5be6" opacity=".65"/>
+<circle cx="385" cy="205" r="101.4" fill="#ff6a4d" fill-opacity=".2" stroke="#ff9c86" stroke-width="2" stroke-dasharray="5 7"/>
+<path d="M385 205L398 140" stroke="#fff" stroke-width="2.5"/>
+<path d="M385 205L451 171" stroke="#fff" stroke-width="2.5"/>
+<path d="M385 205L466 179" stroke="#fff" stroke-width="2.5"/>
+<path d="M385 205L414 118" stroke="#fff" stroke-width="2.5"/>
+<path d="M385 205L482 185" stroke="#fff" stroke-width="2.5"/>
+<circle cx="139" cy="174" r="4.5" fill="#ffc9d6"/>
+<circle cx="128" cy="77" r="5.5" fill="#ffc9d6"/>
+<circle cx="180" cy="150" r="5.5" fill="#ffc9d6"/>
+<circle cx="190" cy="170" r="7" fill="#ffc9d6"/>
+<circle cx="217" cy="140" r="4.5" fill="#ffc9d6"/>
+<circle cx="126" cy="151" r="7" fill="#ffc9d6"/>
+<circle cx="228" cy="115" r="5.5" fill="#ffc9d6"/>
+<circle cx="111" cy="142" r="7" fill="#ffc9d6"/>
+<circle cx="107" cy="97" r="5.5" fill="#ffc9d6"/>
+<circle cx="138" cy="60" r="7" fill="#ffc9d6"/>
+<circle cx="212" cy="113" r="5.5" fill="#ffc9d6"/>
+<circle cx="170" cy="82" r="4.5" fill="#ffc9d6"/>
+<circle cx="158" cy="157" r="4.5" fill="#ffc9d6"/>
+<circle cx="97" cy="154" r="5.5" fill="#ffc9d6"/>
+<circle cx="195" cy="146" r="4.5" fill="#ffc9d6"/>
+<circle cx="72" cy="129" r="4.5" fill="#ffc9d6"/>
+<circle cx="155" cy="88" r="4.5" fill="#ffc9d6"/>
+<circle cx="564" cy="125" r="5.5" fill="#ffc9d6"/>
+<circle cx="591" cy="102" r="4.5" fill="#ffc9d6"/>
+<circle cx="451" cy="171" r="7" fill="#fff"/>
+<circle cx="528" cy="58" r="4.5" fill="#ffc9d6"/>
+<circle cx="499" cy="163" r="4.5" fill="#ffc9d6"/>
+<circle cx="414" cy="118" r="7" fill="#fff"/>
+<circle cx="482" cy="185" r="7" fill="#fff"/>
+<circle cx="466" cy="179" r="7" fill="#fff"/>
+<circle cx="409" cy="104" r="5.5" fill="#ffc9d6"/>
+<circle cx="479" cy="80" r="4.5" fill="#ffc9d6"/>
+<circle cx="480" cy="144" r="4.5" fill="#ffc9d6"/>
+<circle cx="457" cy="53" r="7" fill="#ffc9d6"/>
+<circle cx="554" cy="163" r="7" fill="#ffc9d6"/>
+<circle cx="398" cy="140" r="7" fill="#fff"/>
+<circle cx="419" cy="88" r="7" fill="#ffc9d6"/>
+<circle cx="577" cy="73" r="7" fill="#ffc9d6"/>
+<circle cx="494" cy="64" r="7" fill="#ffc9d6"/>
+<circle cx="112" cy="357" r="7" fill="#ffc9d6"/>
+<circle cx="195" cy="344" r="7" fill="#ffc9d6"/>
+<circle cx="153" cy="420" r="4.5" fill="#ffc9d6"/>
+<circle cx="175" cy="343" r="7" fill="#ffc9d6"/>
+<circle cx="249" cy="396" r="4.5" fill="#ffc9d6"/>
+<circle cx="242" cy="357" r="7" fill="#ffc9d6"/>
+<circle cx="107" cy="378" r="5.5" fill="#ffc9d6"/>
+<circle cx="222" cy="422" r="7" fill="#ffc9d6"/>
+<circle cx="181" cy="428" r="4.5" fill="#ffc9d6"/>
+<circle cx="149" cy="437" r="5.5" fill="#ffc9d6"/>
+<circle cx="158" cy="360" r="5.5" fill="#ffc9d6"/>
+<circle cx="195" cy="452" r="5.5" fill="#ffc9d6"/>
+<circle cx="227" cy="343" r="7" fill="#ffc9d6"/>
+<circle cx="149" cy="344" r="7" fill="#ffc9d6"/>
+<circle cx="193" cy="361" r="5.5" fill="#ffc9d6"/>
+<circle cx="119" cy="429" r="4.5" fill="#ffc9d6"/>
+<circle cx="215" cy="370" r="5.5" fill="#ffc9d6"/>
+<circle cx="573" cy="426" r="4.5" fill="#ffc9d6"/>
+<circle cx="560" cy="338" r="7" fill="#ffc9d6"/>
+<circle cx="532" cy="341" r="7" fill="#ffc9d6"/>
+<circle cx="487" cy="362" r="5.5" fill="#ffc9d6"/>
+<circle cx="474" cy="408" r="4.5" fill="#ffc9d6"/>
+<circle cx="532" cy="360" r="7" fill="#ffc9d6"/>
+<circle cx="532" cy="417" r="5.5" fill="#ffc9d6"/>
+<circle cx="586" cy="376" r="4.5" fill="#ffc9d6"/>
+<circle cx="604" cy="407" r="5.5" fill="#ffc9d6"/>
+<circle cx="581" cy="337" r="4.5" fill="#ffc9d6"/>
+<circle cx="468" cy="434" r="5.5" fill="#ffc9d6"/>
+<circle cx="510" cy="407" r="7" fill="#ffc9d6"/>
+<circle cx="542" cy="453" r="4.5" fill="#ffc9d6"/>
+<circle cx="562" cy="438" r="7" fill="#ffc9d6"/>
+<circle cx="445" cy="375" r="5.5" fill="#ffc9d6"/>
+<circle cx="479" cy="349" r="4.5" fill="#ffc9d6"/>
+<circle cx="510" cy="351" r="4.5" fill="#ffc9d6"/>
+<circle cx="385" cy="205" r="14" fill="#ff6a4d" stroke="#fff" stroke-width="3"/>
+<text x="150" y="128" text-anchor="middle" fill="#fff" font-size="23" font-weight="600">인프라</text>
+<text x="490" y="118" text-anchor="middle" fill="#fff" font-size="23" font-weight="600">벡터 검색</text>
+<text x="180" y="398" text-anchor="middle" fill="#fff" font-size="23" font-weight="600">알고리즘</text>
+<text x="520" y="393" text-anchor="middle" fill="#fff" font-size="23" font-weight="600">파이프라인</text>
+</svg>
