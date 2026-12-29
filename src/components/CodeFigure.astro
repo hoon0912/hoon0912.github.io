@@ -25,7 +25,7 @@ const classes: Record<string, string> = { '#000001': 'c', '#000002': 's', '#0000
 const quiet = {
   name: 'quiet',
   pre(node: any) {
-    node.properties = { tabindex: '0', role: 'region', 'aria-label': `${file ?? '실험'} 코드` };
+    node.properties = { tabindex: '0', role: 'region', 'aria-label': file ? `${file} ${start}~${end}행 코드` : '실험 코드' };
   },
   line(node: any, line: number) {
     const n = start + line - 1;

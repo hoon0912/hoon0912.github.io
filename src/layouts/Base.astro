@@ -1,6 +1,7 @@
 ---
 import '../styles/tokens.css';
 import '../styles/site.css';
+import WritingGuide from '../components/WritingGuide.astro';
 import { site } from '../site';
 import { url } from '../lib/url';
 
@@ -46,5 +47,6 @@ const menu = [['노트', '/notes/'], ['글', '/posts/'], ['소개', '/about/']];
     <footer class="foot">
       <div class="wrap"><a href={url('/rss.xml')}>RSS</a><a href={site.github}>GitHub</a></div>
     </footer>
+    <WritingGuide />
   </body>
 </html>

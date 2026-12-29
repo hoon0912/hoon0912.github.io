@@ -1,0 +1,40 @@
+---
+// popover 속성을 써서 JavaScript 없이도 열리고, Esc나 바깥 클릭으로 닫힌다.
+import { site } from '../site';
+---
+<button class="guide-open" type="button" popovertarget="guide" aria-label="노트 작성 가이드">?</button>
+<div class="guide" id="guide" popover role="dialog" aria-labelledby="guide-title">
+  <div class="guide-head">
+    <h2 id="guide-title">노트 쓰는 순서</h2>
+    <button type="button" popovertarget="guide" popovertargetaction="hide" autofocus>닫기</button>
+  </div>
+  <ol>
+    <li>
+      <strong>템플릿 만들기</strong>
+      <pre tabindex="0"><code>npm run new -- Kafka my-note</code></pre>
+      <p>이전 노트에서 이어지면 뒤에 <code>--from kafka/이전-노트#1</code>을 붙입니다. 숫자는 "아직 모르는 것"의 번호입니다.</p>
+    </li>
+    <li>
+      <strong>로컬 화면 켜기</strong>
+      <pre tabindex="0"><code>npm run dev</code></pre>
+      <p>터미널에 나온 주소를 열어 두면 저장할 때마다 반영됩니다.</p>
+    </li>
+    <li>
+      <strong>내용 채우기</strong>
+      <p>질문은 한 문장, 답은 세 문장 이내로 씁니다. 근거마다 답의 무엇을 증명하는지 제목으로 쓰고, 남은 의문을 적습니다. 빠진 항목은 화면에 오류로 나옵니다.</p>
+    </li>
+    <li>
+      <strong>코드 링크 고정하기</strong>
+      <p>GitHub에서 줄을 고르고 <kbd>y</kbd> 키를 누른 뒤 주소를 복사해 <code>src</code>에 넣습니다.</p>
+    </li>
+    <li>
+      <strong>검사하고 공개하기</strong>
+      <pre tabindex="0"><code>npm run build
+git add -A
+git commit -m "Add note"
+git push</code></pre>
+      <p>push하면 1분 안팎으로 공개됩니다. 형식이 틀리면 배포가 멈추고 사이트는 그대로 유지됩니다.</p>
+    </li>
+  </ol>
+  <p><a href={`${site.repo}#readme`}>README에서 자세히 보기</a></p>
+</div>
