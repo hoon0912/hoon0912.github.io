@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import NoteRows from '../components/NoteRows.astro';
+import PostRows from '../components/PostRows.astro';
+import { getNotes, noteUrl, openQuestions } from '../lib/notes';
+import { getPosts } from '../lib/posts';
+import { renderInline } from '../lib/markdown';
+import { url } from '../lib/url';
+import { site } from '../site';
+
+const notes = await getNotes();
+const posts = await getPosts();
+const open = await Promise.all(openQuestions(notes).slice(0, 7).map(async (q) => ({ ...q, html: await renderInline(q.text) })));
+---
+<Base description={site.intro}>
+  <main id="main" class="wrap page">
+    <h1 class="hidden">{site.name}</h1>
+    <p class="intro">{site.intro}</p>
+
+    <section class="block">
+      <div class="head"><h2>최근 노트</h2>{notes.length > 0 && <a href={url('/notes/')}>모든 노트</a>}</div>
+      <NoteRows notes={notes.slice(0, 7)} />
+    </section>
+
+    <section class="block">
+      <div class="head"><h2>최근 글</h2>{posts.length > 0 && <a href={url('/posts/')}>모든 글</a>}</div>
+      <PostRows posts={posts.slice(0, 3)} />
+    </section>
+
+    <section class="block">
+      <div class="head"><h2>열린 질문</h2></div>
+      {open.length ? (
+        <ul class="rows">
+          {open.map(({ note, item, html }) => (
+            <li>
+              <p set:html={html} />
+              <p class="facts"><span>나온 곳: <a href={url(`${noteUrl(note.id)}#q${item}`)}>{note.title}</a></span></p>
+            </li>
+          ))}
+        </ul>
+      ) : <p class="empty">아직 열린 질문이 없습니다.</p>}
+    </section>
+  </main>
+</Base>

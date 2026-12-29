@@ -1,0 +1,19 @@
+---
+import Base from '../../../layouts/Base.astro';
+import NoteRows from '../../../components/NoteRows.astro';
+import { byProject, getNotes, type Note } from '../../../lib/notes';
+
+export const getStaticPaths = async () =>
+  [...byProject(await getNotes())].map(([project, notes]) => ({ params: { project }, props: { notes } }));
+
+interface Props { notes: Note[] }
+const { notes } = Astro.props;
+const name = notes[0].project;
+---
+<Base title={`${name} 노트`} description={`${name}의 내부 동작을 코드와 실험으로 확인한 노트 ${notes.length}개입니다.`}>
+  <main id="main" class="wrap page">
+    <h1>{name} 노트</h1>
+    <p class="lead">노트 {notes.length}개</p>
+    <div class="block"><NoteRows notes={notes} project={false} /></div>
+  </main>
+</Base>

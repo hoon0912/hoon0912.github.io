@@ -1,0 +1,50 @@
+---
+import '../styles/tokens.css';
+import '../styles/site.css';
+import { site } from '../site';
+import { url } from '../lib/url';
+
+interface Props { title?: string; description: string; type?: 'article' | 'website' }
+const { title, description, type = 'website' } = Astro.props;
+const { name } = site;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const menu = [['노트', '/notes/'], ['글', '/posts/'], ['소개', '/about/']];
+---
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? `${title} | ${name}` : name}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={name} />
+    <meta property="og:title" content={title ?? name} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="ko_KR" />
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={name} href={url('/rss.xml')} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">본문으로 건너뛰기</a>
+    <header class="site">
+      <div class="wrap">
+        <a class="name" href={url('/')}>{name}</a>
+        <nav aria-label="주 메뉴">
+          <ul>
+            {menu.map(([label, path]) => (
+              <li><a href={url(path)} aria-current={Astro.url.pathname.startsWith(url(path)) ? (Astro.url.pathname === url(path) ? 'page' : 'true') : undefined}>{label}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <slot />
+    <footer class="foot">
+      <div class="wrap"><a href={url('/rss.xml')}>RSS</a><a href={site.github}>GitHub</a></div>
+    </footer>
+  </body>
+</html>

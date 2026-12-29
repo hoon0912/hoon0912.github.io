@@ -1,9 +1,0 @@
-{% if include.posts.size > 0 %}
-<ul class="rows">
-{% for post in include.posts %}
-  <li><a href="{{ post.url | relative_url }}"><strong>{{ post.title }}</strong><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y. %-m. %-d." }}</time><span>{{ post.description | default: post.excerpt | strip_html | strip_newlines | truncate: 110 }}</span></a></li>
-{% endfor %}
-</ul>
-{% else %}
-<p class="empty">아직 올린 글이 없습니다. 첫 글을 준비하고 있어요.</p>
-{% endif %}

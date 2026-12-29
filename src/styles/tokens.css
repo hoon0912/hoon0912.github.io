@@ -1,0 +1,67 @@
+/* 색, 글자, 간격은 모두 여기서 바꾼다. */
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../assets/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2000-206F, U+2190-2193, U+2212;
+}
+
+:root {
+  color-scheme: light dark;
+
+  --bg: #ffffff;
+  --ink: #1b1f22;
+  --soft: #5b6368;
+  --line: #d9dddf;
+  --control: #7a8388;
+  --accent: #00677a; /* 링크와 질문 연결에만 쓴다 */
+  --code-bg: #f5f6f6;
+  --code-mark: #e6e9ea;
+
+  --sans: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", system-ui, sans-serif;
+  --mono: "JetBrains Mono", Menlo, Consolas, "D2Coding", var(--sans);
+
+  --text-question: 1.875rem;
+  --text-answer: 1.1875rem;
+  --text-h2: 1.5rem;
+  --text-h3: 1.1875rem;
+  --text-body: 1.0625rem;
+  --text-small: 0.875rem;
+  --text-code: 0.875rem;
+
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 40px;
+  --s7: 64px;
+
+  --measure: 520px; /* 본문 폭. 한 줄에 한글 35~42자 안팎 */
+  --wide: 800px; /* 코드 폭 */
+  --gutter: var(--s5); /* 화면 가장자리. 질문 연결선이 이 안에 들어간다 */
+}
+
+@media (max-width: 640px) {
+  :root {
+    --text-question: 1.5rem;
+    --text-answer: 1.0625rem;
+    --text-h2: 1.3125rem;
+    --text-h3: 1.0625rem;
+    --s7: 48px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14181a;
+    --ink: #e3e7e9;
+    --soft: #9da7ac;
+    --line: #333b3f;
+    --control: #7f8a90;
+    --accent: #62c6d9;
+    --code-bg: #1c2123;
+    --code-mark: #2b3337;
+  }
+}

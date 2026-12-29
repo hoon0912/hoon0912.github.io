@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostRows from '../../components/PostRows.astro';
+import { getPosts } from '../../lib/posts';
+---
+<Base title="글" description="한 주 동안 쓴 노트를 하나의 흐름으로 엮은 글입니다.">
+  <main id="main" class="wrap page">
+    <h1>글</h1>
+    <p class="lead">한 주 동안 쓴 노트를 하나의 흐름으로 엮습니다.</p>
+    <div class="block"><PostRows posts={await getPosts()} /></div>
+  </main>
+</Base>

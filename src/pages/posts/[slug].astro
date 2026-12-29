@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import Day from '../../components/Day.astro';
+import NoteRows from '../../components/NoteRows.astro';
+import { getPosts, type Post } from '../../lib/posts';
+import { renderMarkdown } from '../../lib/markdown';
+
+export const getStaticPaths = async () => (await getPosts()).map((post) => ({ params: { slug: post.id }, props: { post } }));
+
+interface Props { post: Post }
+const { post } = Astro.props;
+---
+<Base title={post.title} description={post.description} type="article">
+  {post.example && <meta slot="head" name="robots" content="noindex" />}
+  <main id="main" class="wrap page">
+    <article lang={post.lang}>
+      <h1>{post.title}</h1>
+      <p class="facts">
+        {post.example && <span class="tag">예시</span>}
+        <span>노트 {post.notes.length}개를 엮음</span>
+        <Day date={post.date} />
+      </p>
+      <div class="prose" set:html={await renderMarkdown(post.body)} />
+    </article>
+    <section class="block">
+      <h2>이 글의 원본 노트</h2>
+      <NoteRows notes={post.notes} />
+    </section>
+  </main>
+</Base>

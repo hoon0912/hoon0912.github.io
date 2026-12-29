@@ -1,0 +1,6 @@
+---
+interface Props { date: Date }
+const { date } = Astro.props;
+const text = new Intl.DateTimeFormat('ko-KR', { dateStyle: 'long', timeZone: 'UTC' }).format(date);
+---
+<time datetime={date.toISOString().slice(0, 10)}>{text}</time>

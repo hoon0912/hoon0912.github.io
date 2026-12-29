@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import NoteRows from '../../components/NoteRows.astro';
+import { byProject, getNotes } from '../../lib/notes';
+import { url } from '../../lib/url';
+
+const groups = [...byProject(await getNotes())];
+---
+<Base title="노트" description="오픈소스 내부 동작을 질문 하나씩 확인한 노트를 프로젝트별로 모았습니다.">
+  <main id="main" class="wrap page">
+    <h1>노트</h1>
+    {groups.length ? groups.map(([slug, notes]) => (
+      <section class="block">
+        <div class="head"><h2>{notes[0].project}</h2><a href={url(`/notes/${slug}/`)}>{notes[0].project} 노트 {notes.length}개</a></div>
+        <NoteRows notes={notes.slice(0, 5)} project={false} />
+      </section>
+    )) : <div class="block"><NoteRows notes={[]} /></div>}
+  </main>
+</Base>

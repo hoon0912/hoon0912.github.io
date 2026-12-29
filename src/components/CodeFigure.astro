@@ -1,0 +1,50 @@
+---
+import { Code } from 'astro:components';
+import type { CodeBlock } from '../lib/parse';
+
+interface Props { block: CodeBlock }
+const { block } = Astro.props;
+const { start, end, marks } = block;
+// 원본의 공통 들여쓰기를 걷어내 좁은 화면에서도 코드 앞부분이 보이게 한다.
+const lines = block.code.split('\n');
+const indent = Math.min(...lines.filter((l) => l.trim()).map((l) => l.search(/\S/)));
+const code = lines.map((l) => l.slice(indent)).join('\n');
+const file = block.path?.split('/').at(-1);
+
+// 색 대신 굵기와 농도로 구분한다. 아래 색은 화면에 쓰지 않고 class를 고르는 표식이다.
+const theme = {
+  name: 'quiet', type: 'light' as const, fg: '#000000', bg: '#ffffff',
+  settings: [
+    { settings: { foreground: '#000000', background: '#ffffff' } },
+    { scope: ['comment', 'punctuation.definition.comment'], settings: { foreground: '#000001' } },
+    { scope: ['string'], settings: { foreground: '#000002' } },
+    { scope: ['keyword.control', 'keyword.other', 'storage.modifier', 'storage.type.primitive', 'storage.type.function', 'constant.language'], settings: { foreground: '#000003' } },
+  ],
+};
+const classes: Record<string, string> = { '#000001': 'c', '#000002': 's', '#000003': 'k' };
+const quiet = {
+  name: 'quiet',
+  pre(node: any) {
+    node.properties = { tabindex: '0', role: 'region', 'aria-label': `${file ?? '실험'} 코드` };
+  },
+  line(node: any, line: number) {
+    const n = start + line - 1;
+    node.properties = { class: marks.has(n) ? 'line mark' : 'line', 'data-n': n };
+  },
+  span(node: any) {
+    const color = String(node.properties.style ?? '').match(/#\w{6}/)?.[0].toLowerCase() ?? '';
+    node.properties = classes[color] ? { class: classes[color] } : {};
+  },
+};
+---
+<figure class="code">
+  <figcaption>
+    {file ? <span class="file">{file}</span> : <span>{block.env ? `실험 환경: ${block.env}` : '코드'}</span>}
+  </figcaption>
+  <Code code={code} lang={block.lang as any} theme={theme} transformers={[quiet]} />
+  {block.src && (
+    <p class="source">
+      <a href={block.src}>원본 보기: {block.repo} {start === end ? `${start}행` : `${start}~${end}행`}</a>, 커밋 <code>{block.commit!.slice(0, 7)}</code>
+    </p>
+  )}
+</figure>

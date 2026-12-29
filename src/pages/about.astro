@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
+import { site } from '../site';
+---
+<Base title="소개" description={`${site.intro} 노트를 쓰고 확인하는 방법을 소개합니다.`}>
+  <main id="main" class="wrap page">
+    <h1>소개</h1>
+    <div class="prose">
+      <p>{site.intro} 데이터 엔지니어가 직접 읽고 돌려 본 내용을 적습니다.</p>
+      <h2>노트를 읽는 방법</h2>
+      <p>노트 하나는 질문 하나에 답합니다. 첫 화면에서 답을 읽고, 더 확인하고 싶을 때 근거로 내려가면 됩니다.</p>
+      <ul>
+        <li><strong>답</strong>은 세 문장 안팎입니다.</li>
+        <li><strong>근거</strong>는 원본 코드나 실험입니다. 코드 링크는 특정 커밋에 고정되어 있어 나중에 열어도 같은 줄이 보입니다.</li>
+        <li><strong>아직 모르는 것</strong>은 다음 노트로 이어집니다. 아직 답하지 못했으면 열린 질문으로 남겨 둡니다.</li>
+      </ul>
+      <h2>버전에 대해</h2>
+      <p>답은 노트에 적힌 버전에서 확인한 내용입니다. 다른 버전에서는 동작이 다를 수 있으니 버전과 날짜를 함께 봐 주세요.</p>
+      <h2>글</h2>
+      <p><a href={url('/posts/')}>글</a>은 한 주 동안 쓴 노트를 엮은 것이고, 원본 노트로 연결됩니다.</p>
+      <p>작성자의 다른 작업은 <a href={site.github}>GitHub</a>에서 볼 수 있습니다.</p>
+    </div>
+  </main>
+</Base>
